@@ -1,0 +1,10 @@
+{
+  "categories": [
+    { "id": "protein", "labels": { "zh-CN": "蛋白质", "en": "Protein" }, "order": 1 }
+  ],
+  "tags": [
+    { "id": "beginner", "labels": { "zh-CN": "入门", "en": "Beginner" }, "order": 1 },
+    { "id": "hormone", "labels": { "zh-CN": "激素", "en": "Hormone" } },
+    { "id": "folding", "labels": { "zh-CN": "折叠", "en": "Folding" } }
+  ]
+}

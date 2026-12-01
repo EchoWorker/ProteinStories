@@ -1,0 +1,158 @@
+{
+  "kind": "multiple",
+  "metadata": {
+    "title": "胰岛素：两条链组成的信号分子",
+    "description": "从胰岛素的两条多肽链和晶体结构中的锌离子，认识这个调节血糖的激素如何折叠与组织。",
+    "version": "1",
+    "timestamp": "2026-11-06T13:34:44Z"
+  },
+  "snapshots": [
+    {
+      "root": {
+        "kind": "root",
+        "children": [
+          {
+            "kind": "download", "params": { "url": "4INS.cif" },
+            "children": [{
+              "kind": "parse", "params": { "format": "mmcif" },
+              "children": [{
+                "kind": "structure", "params": { "type": "model" },
+                "children": [
+                  { "kind": "component", "params": { "selector": { "auth_asym_id": "A" } },
+                    "children": [{ "kind": "representation", "params": { "type": "cartoon" },
+                      "children": [{ "kind": "color", "params": { "color": "#3b82f6" } }] }] },
+                  { "kind": "component", "params": { "selector": { "auth_asym_id": "B" } },
+                    "children": [{ "kind": "representation", "params": { "type": "cartoon" },
+                      "children": [{ "kind": "color", "params": { "color": "#10b981" } }] }] },
+                  { "kind": "component", "params": { "selector": { "label_comp_id": "ZN" } },
+                    "children": [{ "kind": "representation", "params": { "type": "spacefill" },
+                      "children": [{ "kind": "color", "params": { "color": "#f59e0b" } }] }] }
+                ]
+              }]
+            }]
+          },
+          { "kind": "focus", "params": {} },
+          { "kind": "canvas", "params": { "background_color": "#ffffff" } }
+        ]
+      },
+      "metadata": {
+        "title": "一枚由两条链折叠成的激素",
+        "description": "蓝色是 A 链，绿色是更长的 B 链；橙色小球代表结构中出现的锌离子。胰岛素不是一条直线，而是折叠在一起的蛋白质。",
+        "description_format": "plaintext",
+        "key": "scene_1",
+        "duration_ms": 7000
+      }
+    },
+    {
+      "root": {
+        "kind": "root",
+        "children": [
+          {
+            "kind": "download", "params": { "url": "4INS.cif" },
+            "children": [{
+              "kind": "parse", "params": { "format": "mmcif" },
+              "children": [{
+                "kind": "structure", "params": { "type": "model" },
+                "children": [
+                  { "kind": "component", "params": { "selector": { "auth_asym_id": "A" } },
+                    "children": [{ "kind": "representation", "params": { "type": "cartoon" },
+                      "children": [{ "kind": "color", "params": { "color": "#3b82f6" } }] }] },
+                  { "kind": "component", "params": { "selector": { "auth_asym_id": "B" } },
+                    "children": [{ "kind": "representation", "params": { "type": "cartoon" },
+                      "children": [{ "kind": "color", "params": { "color": "#10b981" } }] }] },
+                  { "kind": "component", "params": { "selector": { "label_comp_id": "ZN" } },
+                    "children": [{ "kind": "representation", "params": { "type": "spacefill" },
+                      "children": [{ "kind": "color", "params": { "color": "#f59e0b" } }] }] }
+                ]
+              }]
+            }]
+          },
+          { "kind": "focus", "params": {} },
+          { "kind": "canvas", "params": { "background_color": "#ffffff" } }
+        ]
+      },
+      "metadata": {
+        "title": "两条链，各有不同长度",
+        "description": "蓝色 A 链在这个结构中有 21 个残基，绿色 B 链有 30 个。它们作为两条独立链一起折叠，构成可辨认的胰岛素整体。",
+        "description_format": "plaintext",
+        "key": "scene_2",
+        "duration_ms": 7000
+      }
+    },
+    {
+      "root": {
+        "kind": "root",
+        "children": [
+          {
+            "kind": "download", "params": { "url": "4INS.cif" },
+            "children": [{
+              "kind": "parse", "params": { "format": "mmcif" },
+              "children": [{
+                "kind": "structure", "params": { "type": "model" },
+                "children": [
+                  { "kind": "component", "params": { "selector": "polymer" },
+                    "children": [{ "kind": "representation", "params": { "type": "cartoon" },
+                      "children": [
+                        { "kind": "color", "params": { "color": "#cbd5e1" } },
+                        { "kind": "opacity", "params": { "opacity": 0.5 } }
+                      ] }] },
+                  { "kind": "component", "params": { "selector": { "label_comp_id": "ZN" } },
+                    "children": [
+                      { "kind": "representation", "params": { "type": "spacefill" },
+                        "children": [{ "kind": "color", "params": { "color": "#f59e0b" } }] },
+                      { "kind": "focus", "params": { "radius_factor": 2 } },
+                      { "kind": "label", "params": { "text": "锌离子 (Zn)" } }
+                    ] }
+                ]
+              }]
+            }]
+          },
+          { "kind": "canvas", "params": { "background_color": "#ffffff" } }
+        ]
+      },
+      "metadata": {
+        "title": "晶体模型中的锌离子",
+        "description": "现在视线落在橙色的锌离子上，周围蛋白质以浅灰色作为背景。锌离子出现在这个晶体结构模型中；这幅图展示结构观察，不单凭它推断胰岛素在体内的全部组织状态。",
+        "description_format": "plaintext",
+        "key": "scene_3",
+        "duration_ms": 7000
+      }
+    },
+    {
+      "root": {
+        "kind": "root",
+        "children": [
+          {
+            "kind": "download", "params": { "url": "4INS.cif" },
+            "children": [{
+              "kind": "parse", "params": { "format": "mmcif" },
+              "children": [{
+                "kind": "structure", "params": { "type": "model" },
+                "children": [
+                  { "kind": "component", "params": { "selector": { "auth_asym_id": "A" } },
+                    "children": [{ "kind": "representation", "params": { "type": "cartoon" },
+                      "children": [{ "kind": "color", "params": { "color": "#3b82f6" } }] }] },
+                  { "kind": "component", "params": { "selector": { "auth_asym_id": "B" } },
+                    "children": [{ "kind": "representation", "params": { "type": "cartoon" },
+                      "children": [{ "kind": "color", "params": { "color": "#10b981" } }] }] },
+                  { "kind": "component", "params": { "selector": { "label_comp_id": "ZN" } },
+                    "children": [{ "kind": "representation", "params": { "type": "spacefill" },
+                      "children": [{ "kind": "color", "params": { "color": "#f59e0b" } }] }] }
+                ]
+              }]
+            }]
+          },
+          { "kind": "focus", "params": {} },
+          { "kind": "canvas", "params": { "background_color": "#ffffff" } }
+        ]
+      },
+      "metadata": {
+        "title": "从结构看胰岛素",
+        "description": "回到整体：蓝色和绿色两条链共同折叠，晶体模型中还能看到橙色锌离子。结构告诉我们分子由什么组成、如何排布；理解它调节血糖的完整机制，还需要结合细胞和生理过程。",
+        "description_format": "plaintext",
+        "key": "scene_4",
+        "duration_ms": 8000
+      }
+    }
+  ]
+}

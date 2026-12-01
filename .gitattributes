@@ -1,0 +1,16 @@
+# Every file is stored and checked out byte-for-byte as committed (LF), on every OS.
+# Story packages are hashed (sha256) and published; a Windows checkout with
+# core.autocrlf=true must not change the bytes the hash is computed from.
+* text=auto eol=lf
+
+# Structure files and binary assets: never touch line endings or diff as text.
+*.cif   -text
+*.bcif  binary
+*.pdb   -text
+*.ent   -text
+*.mmtf  binary
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.webp  binary
+*.mvsx  binary

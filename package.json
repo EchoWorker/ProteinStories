@@ -1,0 +1,16 @@
+{
+  "name": "protein-stories",
+  "private": true,
+  "description": "Build and publish ProteinStories story packages and catalog.",
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test scripts/build.test.mjs"
+  },
+  "dependencies": {
+    "ajv": "8.20.0",
+    "molstar": "5.12.0"
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "kind": "multiple",
+  "metadata": {"title": "1VII：一条短链如何折成小蛋白", "description": "从三段螺旋、疏水核心和功能相关残基认识 villin 头部微型结构域。", "version": "1", "timestamp": "2026-11-07T12:10:57Z"},
+  "snapshots": [
+    {
+      "root": {"kind": "root", "children": [
+        {"kind": "download", "params": {"url": "1VII.cif"}, "children": [
+          {"kind": "parse", "params": {"format": "mmcif"}, "children": [
+            {"kind": "structure", "params": {"type": "model"}, "children": [
+              {"kind": "component", "params": {"selector": {"auth_asym_id": "A"}}, "children": [
+                {"kind": "representation", "params": {"type": "cartoon"}, "children": [{"kind": "color", "params": {"color": "#6495ed"}}]}
+              ]}
+            ]}
+          ]}
+        ]},
+        {"kind": "focus", "params": {"radius_factor": 1.2}},
+        {"kind": "canvas", "params": {"background_color": "#ffffff"}}
+      ]},
+      "metadata": {"title": "小蛋白，大折叠", "description": "蓝色带状图展示的是 villin 头部的一小段，而不是完整的 villin 蛋白。1VII 中只有 A 链，共 36 个残基，沿用作者编号 41—76；常见的 HP35 名称指其中的 35 残基核心片段，这个构建体还多一个起始甲硫氨酸。短链没有伸成直线，而是折成了紧凑的三维结构。", "description_format": "plaintext", "key": "scene_1", "duration_ms": 9000}
+    },
+    {
+      "root": {"kind": "root", "children": [
+        {"kind": "download", "params": {"url": "1VII.cif"}, "children": [{"kind": "parse", "params": {"format": "mmcif"}, "children": [{"kind": "structure", "params": {"type": "model"}, "children": [
+          {"kind": "component", "params": {"selector": {"auth_asym_id": "A"}}, "children": [{"kind": "representation", "params": {"type": "cartoon"}, "children": [
+            {"kind": "color", "params": {"color": "#cbd5e1"}},
+            {"kind": "color", "params": {"color": "#6495ed", "selector": {"auth_asym_id": "A", "beg_auth_seq_id": 44, "end_auth_seq_id": 48}}},
+            {"kind": "color", "params": {"color": "#3cb371", "selector": {"auth_asym_id": "A", "beg_auth_seq_id": 55, "end_auth_seq_id": 58}}},
+            {"kind": "color", "params": {"color": "#daa520", "selector": {"auth_asym_id": "A", "beg_auth_seq_id": 63, "end_auth_seq_id": 72}}}
+          ]}]},
+          {"kind": "component", "params": {"selector": {"auth_asym_id": "A", "beg_auth_seq_id": 44, "end_auth_seq_id": 48}}, "children": [{"kind": "label", "params": {"text": "α1 · 44–48"}}]},
+          {"kind": "component", "params": {"selector": {"auth_asym_id": "A", "beg_auth_seq_id": 55, "end_auth_seq_id": 58}}, "children": [{"kind": "label", "params": {"text": "α2 · 55–58"}}]},
+          {"kind": "component", "params": {"selector": {"auth_asym_id": "A", "beg_auth_seq_id": 63, "end_auth_seq_id": 72}}, "children": [{"kind": "label", "params": {"text": "α3 · 63–72"}}]}
+        ]}]}]},
+        {"kind": "focus", "params": {"radius_factor": 1.3}},
+        {"kind": "canvas", "params": {"background_color": "#ffffff"}}
+      ]},
+      "metadata": {"title": "三段螺旋，一条链", "description": "沿同一条链，可以找到蓝色、绿色和金色的三段 α 螺旋，灰色部分将它们连接起来。这里的 44—48、55—58 和 63—72 来自 1VII 文件的螺旋注释；这些是注释边界，不是所有可能的螺旋判定算法都必须给出的边界。三段螺旋并不是三条独立的链，而是同一条短链折回后靠在一起。", "description_format": "plaintext", "key": "scene_2", "duration_ms": 9000}
+    },
+    {
+      "root": {"kind": "root", "children": [
+        {"kind": "download", "params": {"url": "1VII.cif"}, "children": [{"kind": "parse", "params": {"format": "mmcif"}, "children": [{"kind": "structure", "params": {"type": "model"}, "children": [
+          {"kind": "component", "params": {"selector": {"auth_asym_id": "A"}}, "children": [{"kind": "representation", "params": {"type": "cartoon"}, "children": [{"kind": "color", "params": {"color": "#cbd5e1"}}, {"kind": "opacity", "params": {"opacity": 0.4}}]}]},
+          {"kind": "component", "params": {"selector": [{"auth_asym_id": "A", "auth_seq_id": 47}, {"auth_asym_id": "A", "auth_seq_id": 51}, {"auth_asym_id": "A", "auth_seq_id": 58}]}, "children": [
+            {"kind": "representation", "params": {"type": "ball_and_stick"}, "children": [{"kind": "color", "params": {"color": "#daa520"}}]},
+            {"kind": "focus", "params": {"radius_extent": 10}}
+          ]},
+          {"kind": "component", "params": {"selector": {"auth_asym_id": "A", "auth_seq_id": 47}}, "children": [{"kind": "label", "params": {"text": "Phe47"}}]},
+          {"kind": "component", "params": {"selector": {"auth_asym_id": "A", "auth_seq_id": 51}}, "children": [{"kind": "label", "params": {"text": "Phe51"}}]},
+          {"kind": "component", "params": {"selector": {"auth_asym_id": "A", "auth_seq_id": 58}}, "children": [{"kind": "label", "params": {"text": "Phe58"}}]}
+        ]}]}]},
+        {"kind": "canvas", "params": {"background_color": "#ffffff"}}
+      ]},
+      "metadata": {"title": "内部的疏水核心", "description": "把灰色主链淡化后，金色球棍显示 Phe47、Phe51 和 Phe58，三个带有苯环侧链的苯丙氨酸。它们在序列中相隔一段距离，却在折叠后的空间里聚在一起，是疏水核心的重要组成部分。疏水侧链倾向于减少与水接触，内部的紧密堆积有助于稳定这个小蛋白；核心并不只有这三个残基。", "description_format": "plaintext", "key": "scene_3", "duration_ms": 9000}
+    },
+    {
+      "root": {"kind": "root", "children": [
+        {"kind": "download", "params": {"url": "1VII.cif"}, "children": [{"kind": "parse", "params": {"format": "mmcif"}, "children": [{"kind": "structure", "params": {"type": "model"}, "children": [
+          {"kind": "component", "params": {"selector": {"auth_asym_id": "A"}}, "children": [{"kind": "representation", "params": {"type": "cartoon"}, "children": [
+            {"kind": "color", "params": {"color": "#cbd5e1"}},
+            {"kind": "color", "params": {"color": "#6495ed", "selector": [{"auth_asym_id": "A", "beg_auth_seq_id": 49, "end_auth_seq_id": 54}, {"auth_asym_id": "A", "beg_auth_seq_id": 59, "end_auth_seq_id": 62}]}}
+          ]}]},
+          {"kind": "component", "params": {"selector": {"auth_asym_id": "A", "auth_seq_id": 62}}, "children": [
+            {"kind": "representation", "params": {"type": "ball_and_stick"}, "children": [{"kind": "color", "params": {"color": "#daa520"}}]},
+            {"kind": "label", "params": {"text": "Pro62 · 连接段"}},
+            {"kind": "focus", "params": {"radius_extent": 12}}
+          ]}
+        ]}]}]},
+        {"kind": "canvas", "params": {"background_color": "#ffffff"}}
+      ]},
+      "metadata": {"title": "转弯连接螺旋", "description": "蓝色部分是两段螺旋之间的连接区，灰色保留其余主链作为参照。金色球棍突出第二段与第三段螺旋之间的 Pro62：脯氨酸的侧链连回主链氮原子，形成环状结构，限制局部主链的转动。连接区让一条连续的链能够改变方向；这里并不能仅凭一张结构图断言 Pro62 独自决定了整个折叠。", "description_format": "plaintext", "key": "scene_4", "duration_ms": 9000}
+    },
+    {
+      "root": {"kind": "root", "children": [
+        {"kind": "download", "params": {"url": "1VII.cif"}, "children": [{"kind": "parse", "params": {"format": "mmcif"}, "children": [{"kind": "structure", "params": {"type": "model"}, "children": [
+          {"kind": "component", "params": {"selector": {"auth_asym_id": "A"}}, "children": [{"kind": "representation", "params": {"type": "cartoon"}, "children": [{"kind": "color", "params": {"color": "#cbd5e1"}}, {"kind": "opacity", "params": {"opacity": 0.4}}]}]},
+          {"kind": "component", "params": {"selector": [{"auth_asym_id": "A", "auth_seq_id": 65}, {"auth_asym_id": "A", "beg_auth_seq_id": 70, "end_auth_seq_id": 73}, {"auth_asym_id": "A", "beg_auth_seq_id": 75, "end_auth_seq_id": 76}]}, "children": [
+            {"kind": "representation", "params": {"type": "ball_and_stick"}, "children": [{"kind": "color", "params": {"color": "#3cb371"}}]},
+            {"kind": "focus", "params": {"radius_factor": 1.5, "radius_extent": 5}}
+          ]},
+          {"kind": "component", "params": {"selector": {"auth_asym_id": "A", "auth_seq_id": 65}}, "children": [{"kind": "label", "params": {"text": "Lys65"}}]},
+          {"kind": "component", "params": {"selector": {"auth_asym_id": "A", "beg_auth_seq_id": 70, "end_auth_seq_id": 73}}, "children": [{"kind": "label", "params": {"text": "70–73 · KKEK"}}]},
+          {"kind": "component", "params": {"selector": {"auth_asym_id": "A", "beg_auth_seq_id": 75, "end_auth_seq_id": 76}}, "children": [{"kind": "label", "params": {"text": "Leu75 / Phe76"}}]}
+        ]}]}]},
+        {"kind": "canvas", "params": {"background_color": "#ffffff"}}
+      ]},
+      "metadata": {"title": "与功能有关的表面", "description": "绿色球棍显示 1VII 文件列出的七个肌动蛋白结合相关残基：Lys65、Lys70、Lys71、Glu72、Lys73、Leu75 和 Phe76，灰色是其余主链。它们集中在第三段螺旋及末端附近，提示这个区域与功能有关。文件对该位点的证据类别标为 Unknown，而且这里没有肌动蛋白，因此这不是直接拍到结合界面的复合物，也不能据此指定哪两个原子发生了接触。", "description_format": "plaintext", "key": "scene_5", "duration_ms": 9000}
+    },
+    {
+      "root": {"kind": "root", "children": [
+        {"kind": "download", "params": {"url": "1VII.cif"}, "children": [{"kind": "parse", "params": {"format": "mmcif"}, "children": [{"kind": "structure", "params": {"type": "model"}, "children": [
+          {"kind": "component", "params": {"selector": {"auth_asym_id": "A"}}, "children": [{"kind": "representation", "params": {"type": "cartoon"}, "children": [{"kind": "color", "params": {"color": "#6495ed"}}]}]},
+          {"kind": "component", "params": {"selector": [{"auth_asym_id": "A", "auth_seq_id": 47}, {"auth_asym_id": "A", "auth_seq_id": 51}, {"auth_asym_id": "A", "auth_seq_id": 58}]}, "children": [{"kind": "representation", "params": {"type": "ball_and_stick"}, "children": [{"kind": "color", "params": {"color": "#daa520"}}]}]}
+        ]}]}]},
+        {"kind": "focus", "params": {"radius_factor": 1.3}},
+        {"kind": "canvas", "params": {"background_color": "#ffffff"}}
+      ]},
+      "metadata": {"title": "读懂这张结构图", "description": "回到整体：蓝色带状图展示主链的三螺旋折叠，金色的三个苯丙氨酸提示内部的疏水堆积。1VII 是溶液核磁共振研究提交的一个结构模型，不是蛋白质折叠过程的录像，也不能从这些静态坐标读出折叠顺序或速度。记住两层组织就够了：短链先有局部的螺旋结构，这些片段又在三维空间中组成紧凑整体；这里的“先”是理解层次，不是已经测出的时间先后。", "description_format": "plaintext", "key": "scene_6", "duration_ms": 9000}
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+# main: build, publish changed story packages, then (and only then) the catalog.
+#
+# Order matters (design doc B.3): every package Release is created and its upload verified
+# before catalog.json is replaced, so a client never sees a catalog entry whose file is missing.
+# Any failure stops the job before the catalog step; the published catalog stays as it was.
+name: publish
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# Never two publishes at once, and never cancel one half-way.
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm test
+
+      - name: Fetch the published catalog
+        run: |
+          if gh release download catalog --repo "$GITHUB_REPOSITORY" --pattern catalog.json --dir previous 2>/dev/null; then
+            echo "Comparing with the published catalog."
+          else
+            echo "No published catalog yet (first publish)."
+          fi
+
+      - name: Build
+        run: |
+          args=(--out dist)
+          [ -f previous/catalog.json ] && args+=(--previous previous/catalog.json)
+          node scripts/build.mjs "${args[@]}"
+          cat dist/plan.json
+
+      # One prerelease per entry version, tag <ID>-v<version>. A tag is never reused: if it
+      # already exists, its file must be byte-identical (a re-run), otherwise fail.
+      - name: Publish story packages
+        run: |
+          node -e '
+            const plan = require("./dist/plan.json");
+            for (const p of plan.publish) console.log([p.tag, p.path, p.sha256, p.id, p.version].join("\t"));
+          ' > publish.tsv
+          while IFS=$'\t' read -r tag path sha id version; do
+            [ -z "$tag" ] && continue
+            file="dist/$path"
+            if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+              rm -rf "check-$tag" && mkdir "check-$tag"
+              gh release download "$tag" --repo "$GITHUB_REPOSITORY" --dir "check-$tag"
+              existing=$(sha256sum "check-$tag/$(basename "$file")" | cut -d' ' -f1)
+              if [ "$existing" != "$sha" ]; then
+                echo "::error::$tag already exists with different content. Raise the version in entry.json instead of reusing $tag."
+                exit 1
+              fi
+              echo "$tag already published with identical bytes; keeping it."
+              continue
+            fi
+            gh release create "$tag" "$file" \
+              --repo "$GITHUB_REPOSITORY" \
+              --target "$GITHUB_SHA" \
+              --prerelease \
+              --title "$id v$version" \
+              --notes "Story package for $id, version $version. sha256 $sha. Content: CC BY-NC-SA 4.0. Structure data: wwPDB, CC0."
+            # Verify what GitHub now serves is exactly what we built.
+            rm -rf "verify-$tag" && mkdir "verify-$tag"
+            gh release download "$tag" --repo "$GITHUB_REPOSITORY" --dir "verify-$tag"
+            served=$(sha256sum "verify-$tag/$(basename "$file")" | cut -d' ' -f1)
+            if [ "$served" != "$sha" ]; then
+              echo "::error::$tag: uploaded file hash $served does not match built $sha"
+              exit 1
+            fi
+            echo "published $tag ($sha)"
+          done < publish.tsv
+
+      # Last step: only reached when every package above is live and verified.
+      - name: Publish catalog
+        run: |
+          changed=$(node -p 'require("./dist/plan.json").catalogChanged')
+          if [ "$changed" != "true" ]; then
+            echo "Catalog content unchanged; keeping the published catalog."
+            exit 0
+          fi
+          if ! gh release view catalog --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release create catalog \
+              --repo "$GITHUB_REPOSITORY" \
+              --target "$GITHUB_SHA" \
+              --latest \
+              --title "Story catalog" \
+              --notes "Index of published stories (catalog.json, schemaVersion 1). Updated by the publish workflow."
+          fi
+          gh release upload catalog dist/catalog.json --repo "$GITHUB_REPOSITORY" --clobber
+          echo "catalog published"
+
+      - name: Summary
+        if: always()
+        run: |
+          {
+            echo "### Publish"
+            [ -f dist/plan.json ] && { echo '```json'; cat dist/plan.json; echo '```'; }
+          } >> "$GITHUB_STEP_SUMMARY"

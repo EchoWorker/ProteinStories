@@ -1,0 +1,34 @@
+ProteinStories
+Copyright (c) 2026 EchoWorker
+
+Third-party data
+----------------
+
+Structure files in entries/ come from the Protein Data Bank archive,
+distributed by the Worldwide Protein Data Bank (wwPDB, https://www.wwpdb.org/)
+under the CC0 1.0 Universal public domain dedication
+(https://www.wwpdb.org/about/usage-policies).
+
+If you use them, please cite the PDB and the original structure papers:
+
+  Berman HM, Henrick K, Nakamura H. Announcing the worldwide Protein Data
+  Bank. Nat Struct Biol. 2003;10(12):980. doi:10.1038/nsb1203-980
+
+Entries and their PDB sources:
+
+  4INS  Insulin (pig), 1.5 A X-ray
+        Baker EN, et al. The structure of 2Zn pig insulin crystals at
+        1.5 A resolution. Philos Trans R Soc Lond B Biol Sci.
+        1988;319:369-456. PMID 2905485.
+        https://www.rcsb.org/structure/4INS
+  1VII  Villin headpiece subdomain (chicken), solution NMR
+        McKnight CJ, Matsudaira PT, Kim PS. NMR structure of the
+        35-residue villin headpiece subdomain. Nat Struct Biol.
+        1997;4:180-184.
+        https://www.rcsb.org/structure/1VII
+
+Software
+--------
+
+Story packages are validated with Mol* (molstar, MIT License,
+https://github.com/molstar/molstar). MolViewSpec is part of Mol*.

@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-01T00:00:00Z",
+  "source": {
+    "repository": "EchoWorker/ProteinStories",
+    "commit": "a9db113"
+  },
+  "license": {
+    "id": "CC-BY-NC-SA-4.0",
+    "name": "CC BY-NC-SA 4.0",
+    "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "attribution": "EchoWorker ProteinStories"
+  },
+  "taxonomy": {
+    "categories": [
+      {
+        "id": "protein",
+        "labels": {
+          "zh-CN": "蛋白质",
+          "en": "Protein"
+        },
+        "order": 1
+      }
+    ],
+    "tags": [
+      {
+        "id": "beginner",
+        "labels": {
+          "zh-CN": "入门",
+          "en": "Beginner"
+        }
+      }
+    ]
+  }
+}

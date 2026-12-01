@@ -1,0 +1,24 @@
+{
+  "id": "4INS",
+  "version": 1,
+  "title": {
+    "zh-CN": "胰岛素",
+    "en": "Insulin"
+  },
+  "summary": {
+    "zh-CN": "从两条多肽链和晶体中的锌离子，认识这个调节血糖的激素如何折叠与组织。",
+    "en": "Two peptide chains and the zinc ions in the crystal: how the hormone that controls blood sugar folds and packs."
+  },
+  "category": "protein",
+  "tags": [
+    "beginner",
+    "hormone"
+  ],
+  "difficulty": 1,
+  "structure": {
+    "method": "X-ray",
+    "resolution": 1.5,
+    "organism": "Sus scrofa"
+  },
+  "updatedAt": "2026-12-01"
+}

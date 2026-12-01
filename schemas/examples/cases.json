@@ -1,0 +1,91 @@
+{
+  "description": "Shared protocol cases (design doc D). Both the publisher build and the BioStudio client run these.",
+  "cases": [
+    {
+      "file": "valid/minimal.json",
+      "expect": {
+        "catalog": "ok",
+        "entries": 0
+      }
+    },
+    {
+      "file": "valid/full.json",
+      "expect": {
+        "catalog": "ok",
+        "entries": 1
+      }
+    },
+    {
+      "file": "invalid/schema-version-2.json",
+      "expect": {
+        "catalog": "upgrade"
+      }
+    },
+    {
+      "file": "invalid/missing-entries.json",
+      "expect": {
+        "catalog": "invalid"
+      }
+    },
+    {
+      "file": "invalid/entry-missing-field.json",
+      "expect": {
+        "catalog": "ok",
+        "entries": 0,
+        "skipped": [
+          "1UBQ"
+        ]
+      }
+    },
+    {
+      "file": "invalid/path-dotdot.json",
+      "expect": {
+        "catalog": "ok",
+        "entries": 0,
+        "skipped": [
+          "1UBQ"
+        ]
+      }
+    },
+    {
+      "file": "invalid/sha256-format.json",
+      "expect": {
+        "catalog": "ok",
+        "entries": 0,
+        "skipped": [
+          "1UBQ"
+        ]
+      }
+    },
+    {
+      "file": "invalid/unknown-category.json",
+      "expect": {
+        "catalog": "ok",
+        "entries": 0,
+        "skipped": [
+          "1UBQ"
+        ]
+      }
+    },
+    {
+      "file": "invalid/unknown-format.json",
+      "expect": {
+        "catalog": "ok",
+        "entries": 1,
+        "openable": {
+          "1UBQ": false
+        }
+      }
+    },
+    {
+      "file": "invalid/encryption.json",
+      "expect": {
+        "catalog": "ok",
+        "entries": 1,
+        "openable": {
+          "1UBQ": false
+        }
+      }
+    }
+  ]
+}

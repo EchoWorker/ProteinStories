@@ -1,0 +1,23 @@
+{
+  "id": "1VII",
+  "version": 1,
+  "title": {
+    "zh-CN": "绒毛蛋白头部结构域",
+    "en": "Villin headpiece subdomain"
+  },
+  "summary": {
+    "zh-CN": "三段螺旋、疏水核心与功能相关残基：一条 35 个残基的短链如何折成稳定的小蛋白。",
+    "en": "Three helices, a hydrophobic core and functional residues: how a 35-residue chain folds into a stable mini-protein."
+  },
+  "category": "protein",
+  "tags": [
+    "beginner",
+    "folding"
+  ],
+  "difficulty": 2,
+  "structure": {
+    "method": "NMR",
+    "organism": "Gallus gallus"
+  },
+  "updatedAt": "2026-12-01"
+}
